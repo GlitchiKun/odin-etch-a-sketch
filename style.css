@@ -2,12 +2,14 @@ button {
     margin: 12px 0;
 }
 
-.pixel {
-    background-color:whitesmoke;
+.colored {
+    opacity: 0.1;
 }
 
 .container {
     border: 1px solid grey;
     display: flex;
     flex-flow: row wrap;
+    background-color:whitesmoke;
+
 }

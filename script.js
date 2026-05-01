@@ -23,12 +23,16 @@ function drawGrid(size) {
 
   for (let i = 0; i < size * size; i++) {
     let pixel = document.createElement("div");
-    pixel.classList.add("pixel");
     pixel.style.minHeight = GRID_SIZE / size + "px";
     pixel.style.minWidth = GRID_SIZE / size + "px";
 
-    pixel.addEventListener("mouseenter", () => {
-      pixel.style.backgroundColor = getRandomColor();
+    pixel.addEventListener("mouseenter", (e) => {
+      if (!pixel.classList.contains("colored")) {
+        pixel.style.backgroundColor = getRandomColor();
+        pixel.classList.add("colored");
+      } else {
+        pixel.style.opacity = Math.min(Number(pixel.style.opacity) + 0.1, 1.0);
+      }
     });
 
     container.appendChild(pixel);
@@ -48,5 +52,10 @@ function clearGrid() {
 }
 
 function getRandomColor() {
-  return "#" + Math.floor((0xffffff * Math.random())).toString(16).padStart(0, 6);
+  return (
+    "#" +
+    Math.floor(0xffffff * Math.random())
+      .toString(16)
+      .padStart(0, 6)
+  );
 }
