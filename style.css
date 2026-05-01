@@ -1,0 +1,9 @@
+.pixel {
+    background-color:whitesmoke;
+}
+
+.container {
+    border: 1px solid grey;
+    display: flex;
+    flex-flow: row wrap;
+}
