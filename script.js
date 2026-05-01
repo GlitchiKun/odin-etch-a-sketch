@@ -28,7 +28,7 @@ function drawGrid(size) {
     pixel.style.minWidth = GRID_SIZE / size + "px";
 
     pixel.addEventListener("mouseenter", () => {
-      pixel.style.backgroundColor = "black";
+      pixel.style.backgroundColor = getRandomColor();
     });
 
     container.appendChild(pixel);
@@ -45,4 +45,8 @@ function clearGrid() {
   newContainer.classList.add("container");
 
   document.querySelector("body").appendChild(newContainer);
+}
+
+function getRandomColor() {
+  return "#" + Math.floor((0xffffff * Math.random())).toString(16).padStart(0, 6);
 }
